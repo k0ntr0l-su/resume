@@ -1,730 +1,913 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8">
+<html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deluxe Hove — Resume</title>
+  <title>Deluxe Hove — Cloud Security &amp; Partner Technical Leader</title>
+  <meta name="description" content="Deluxe Hove — security-first cloud leader with 16 years in ICT. Partner Technical Account Manager at AWS. CISSP, AWS Solutions Architect Professional, DevOps Engineer Professional, Security Specialty.">
+  <meta property="og:title" content="Deluxe Hove — Cloud Security &amp; Partner Technical Leader">
+  <meta property="og:description" content="16 years in ICT across cloud security, enterprise IT leadership and partner advisory. CISSP · AWS Professional &amp; Specialty.">
+  <meta property="og:type" content="profile">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg:      #0a0c0f;
-      --bg2:     #111418;
-      --bg3:     #181c22;
-      --border:  #1e2530;
-      --accent:  #00e5a0;
-      --acc2:    #00b07a;
-      --text:    #c9d1d9;
-      --hi:      #f0f6fc;
-      --lo:      #6e7681;
-      --hdr:     68px;
-      --gut:     clamp(1rem, 5vw, 3.5rem);
+    :root{
+      --bg:#0a0c0f;--bg2:#111418;--bg3:#181c22;--border:#1e2530;
+      --accent:#00e5a0;--acc2:#00b07a;--accsoft:rgba(0,229,160,.08);
+      --text:#c9d1d9;--hi:#f0f6fc;--lo:#7d8590;
+      --hdr:64px;--gut:clamp(1rem,5vw,3.5rem);
     }
-    [data-theme="light"] {
-      --bg:      #f3f5f8;
-      --bg2:     #ffffff;
-      --bg3:     #edf0f4;
-      --border:  #d0d5dd;
-      --accent:  #007a58;
-      --acc2:    #005a40;
-      --text:    #2d3748;
-      --hi:      #1a202c;
-      --lo:      #9aa3b0;
+    [data-theme="light"]{
+      --bg:#f3f5f8;--bg2:#ffffff;--bg3:#edf0f4;--border:#d0d5dd;
+      --accent:#007a58;--acc2:#005a40;--accsoft:rgba(0,122,88,.07);
+      --text:#2d3748;--hi:#111827;--lo:#6b7280;
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 15px; line-height: 1.72;
-      transition: background .3s, color .3s;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px)}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.7;transition:background .3s,color .3s}
+    a{color:inherit}
+    .mono{font-family:'Space Mono',monospace}
+
+    /* header */
+    header{position:fixed;inset:0 0 auto 0;height:var(--hdr);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);z-index:100;backdrop-filter:blur(12px)}
+    .logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:.04em;text-decoration:none}
+    .logo .dim{color:var(--lo)}
+    .cursor{display:inline-block;width:2px;height:.9em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s step-end infinite}
+    @keyframes blink{50%{opacity:0}}
+    nav{display:flex;gap:1.2rem}
+    nav a{font-family:'Space Mono',monospace;font-size:10px;color:var(--lo);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+    nav a:hover{color:var(--accent)}
+    .h-right{display:flex;align-items:center;gap:.55rem}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .95rem;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;border-radius:5px;cursor:pointer;transition:all .2s;text-decoration:none;border:none;white-space:nowrap}
+    .ghost{background:transparent;border:1px solid var(--border);color:var(--lo)}
+    .ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accsoft)}
+    .solid{background:var(--accent);color:#0a0c0f;font-weight:700}
+    .solid:hover{background:var(--acc2);color:#fff}
+    .theme-btn{background:transparent;border:1px solid var(--border);color:var(--lo);width:32px;height:32px;border-radius:5px;cursor:pointer;font-size:14px;transition:all .2s}
+    .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+    main{max-width:1080px;margin:0 auto;padding:calc(var(--hdr) + 2.5rem) var(--gut) 4rem}
+
+    /* hero */
+    .hero{padding:3rem 0 2.4rem;display:grid;grid-template-columns:1fr;gap:1.6rem}
+    .eyebrow{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+    .eyebrow::before{content:'> ';opacity:.5}
+    .hero h1{font-family:'Space Mono',monospace;font-size:clamp(2.2rem,5.5vw,3.7rem);font-weight:700;color:var(--hi);line-height:1.05;letter-spacing:-.02em}
+    .headline{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--hi);font-weight:500;max-width:46ch;line-height:1.45}
+    .headline em{font-style:normal;color:var(--accent)}
+    .creds{font-family:'Space Mono',monospace;font-size:11px;color:var(--lo);letter-spacing:.04em;line-height:1.9}
+    .creds span{color:var(--text)}
+    .bio{max-width:72ch;font-size:clamp(14px,1.6vw,15.5px);line-height:1.85}
+    .cta{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+
+    /* impact strip */
+    .impact{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1rem 0 3.2rem}
+    .stat{background:var(--bg2);padding:1.3rem 1.2rem}
+    .stat b{display:block;font-family:'Space Mono',monospace;font-size:clamp(1.5rem,3vw,2.05rem);color:var(--accent);line-height:1.1;margin-bottom:.35rem}
+    .stat span{font-size:12.5px;color:var(--lo);line-height:1.45;display:block}
+
+    /* sections */
+    section{margin-bottom:3.2rem}
+    section.animate{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}
+    section.animate.in{opacity:1;transform:none}
+    .slabel{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.3rem;display:flex;align-items:center;gap:.7rem}
+    .slabel::after{content:'';flex:1;height:1px;background:var(--border)}
+
+    /* pillars */
+    .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+    .pillar{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.3rem;transition:border-color .2s,transform .2s}
+    .pillar:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .pillar h3{font-size:15.5px;color:var(--hi);font-weight:600;margin-bottom:.4rem;display:flex;gap:.55rem;align-items:center}
+    .pillar h3 i{font-style:normal;font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 .35rem}
+    .pillar p{font-size:14px;line-height:1.65}
+
+    /* experience */
+    .exp{background:var(--bg2);border:1px solid var(--border);border-radius:8px;margin-bottom:.85rem;overflow:hidden;position:relative;transition:border-color .2s}
+    .exp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--border);transition:background .2s}
+    .exp:hover,.exp.open{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+    .exp:hover::before,.exp.open::before{background:var(--accent)}
+    .exp-head{width:100%;background:none;border:none;color:inherit;text-align:left;cursor:pointer;padding:1.15rem 1.35rem 1.05rem 1.6rem;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;font:inherit}
+    .exp-title{font-size:16.5px;font-weight:600;color:var(--hi)}
+    .exp-date{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--lo);text-align:right;white-space:nowrap}
+    .exp-org{font-size:13.5px;color:var(--accent)}
+    .exp-tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+    .tag{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.04em;color:var(--lo);border:1px solid var(--border);border-radius:4px;padding:.1rem .45rem}
+    .tag.hl{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+    .chev{font-family:'Space Mono',monospace;color:var(--lo);transition:transform .25s;display:inline-block;margin-left:.4rem}
+    .exp.open .chev{transform:rotate(180deg)}
+    .exp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+    .exp.open .exp-body{grid-template-rows:1fr}
+    .exp-body>div{overflow:hidden}
+    .exp-body ul{list-style:none;padding:0 1.4rem 1.2rem 1.6rem}
+    .exp-body li{position:relative;padding-left:1.1rem;margin-bottom:.5rem;font-size:14.3px;line-height:1.65}
+    .exp-body li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:11px;top:.2rem}
+    .exp-body li b{color:var(--hi);font-weight:600}
+    .earlier{background:var(--bg2);border:1px dashed var(--border);border-radius:8px;padding:1.05rem 1.35rem 1.05rem 1.6rem;font-size:14px}
+    .earlier p{margin-bottom:.35rem}
+    .earlier p:last-child{margin-bottom:0}
+    .earlier b{color:var(--hi);font-weight:600}
+    .earlier .d{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--lo);margin-left:.35rem}
+
+    /* certs */
+    .cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+    .cert{display:flex;align-items:center;gap:.85rem;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;text-decoration:none;transition:border-color .2s}
+    .cert:hover{border-color:var(--accent)}
+    .cert .badge{flex:none;width:42px;height:42px;border-radius:7px;display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#0a0c0f;background:var(--accent)}
+    .cert strong{display:block;color:var(--hi);font-size:14px;font-weight:600;line-height:1.3}
+    .cert small{color:var(--lo);font-size:12px}
+    .cert-more{margin-top:.8rem;font-size:13.5px;color:var(--lo)}
+    .cert-more span{color:var(--text)}
+
+    /* skills */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+    .sk{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.05rem 1.2rem}
+    .sk h4{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+    .chip{font-size:12.5px;background:var(--bg3);border:1px solid var(--border);border-radius:999px;padding:.16rem .65rem;color:var(--text)}
+
+    /* edu + misc */
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    .card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.1rem 1.25rem}
+    .row{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--border)}
+    .row:last-child{border-bottom:none}
+    .row strong{color:var(--hi);font-weight:600;font-size:14.5px;display:block}
+    .row small{color:var(--lo);font-size:12.5px}
+    .row .yr{font-family:'Space Mono',monospace;font-size:11px;color:var(--lo);white-space:nowrap}
+    .card ul{list-style:none}
+    .card li{padding:.45rem 0;border-bottom:1px solid var(--border);font-size:14px}
+    .card li:last-child{border-bottom:none}
+    .card li b{color:var(--hi)}
+
+    /* contact */
+    .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:1.4rem;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.6rem}
+    .contact h3{color:var(--hi);font-size:1.25rem;margin-bottom:.5rem}
+    .contact p{font-size:14.3px;margin-bottom:1rem}
+    .links{display:flex;flex-direction:column;gap:.5rem;font-family:'Space Mono',monospace;font-size:11.5px}
+    .links a{text-decoration:none;color:var(--lo);transition:color .2s}
+    .links a:hover{color:var(--accent)}
+    form{display:flex;flex-direction:column;gap:.7rem}
+    label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--lo);display:flex;flex-direction:column;gap:.3rem}
+    input,textarea{background:var(--bg3);border:1px solid var(--border);border-radius:5px;color:var(--hi);font:inherit;font-size:14px;padding:.6rem .75rem;text-transform:none;letter-spacing:0}
+    input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+    textarea{min-height:110px;resize:vertical}
+    .status{font-size:12.5px;color:var(--accent);display:none}
+
+    footer{max-width:1080px;margin:0 auto;padding:1.6rem var(--gut) 2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Space Mono',monospace;font-size:10.5px;color:var(--lo)}
+
+    /* modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+    .modal-overlay.open{display:flex}
+    .modal{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.6rem;width:min(460px,100%);position:relative}
+    .modal h3{color:var(--hi);margin-bottom:.3rem}
+    .modal p{font-size:13.5px;color:var(--lo);margin-bottom:1rem}
+    .close{position:absolute;top:.8rem;right:.9rem;background:none;border:none;color:var(--lo);font-size:16px;cursor:pointer}
+
+    @media (max-width:820px){
+      nav{display:none}
+      .impact{grid-template-columns:1fr}
+      .pillars,.cert-grid,.skills,.two,.contact{grid-template-columns:1fr}
+      .exp-head{grid-template-columns:1fr}
+      .exp-date{text-align:left}
+      .h-right .ghost{display:none}
     }
-    /* scanline */
-    body::before {
-      content: ''; pointer-events: none; position: fixed;
-      inset: 0; z-index: 9999;
-      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,.022) 3px, rgba(0,0,0,.022) 4px);
-    }
-    [data-theme="light"] body::before { opacity: 0; }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}section.animate{opacity:1;transform:none}}
 
-    /* ── HEADER ─────────── */
-    header {
-      position: fixed; top:0; left:0; right:0; height: var(--hdr);
-      background: var(--bg); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 var(--gut); z-index: 100; backdrop-filter: blur(12px);
-    }
-    .logo { font-family:'Space Mono',monospace; font-size:13px; color:var(--accent); letter-spacing:.04em; }
-    .logo .dim { color:var(--lo); }
-    .cursor { display:inline-block; width:2px; height:.88em; background:var(--accent); margin-left:3px; vertical-align:middle; animation:blink 1s step-end infinite; }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    nav { display:flex; gap:1.3rem; }
-    nav a { font-family:'Space Mono',monospace; font-size:10px; color:var(--lo); text-decoration:none; letter-spacing:.1em; text-transform:uppercase; transition:color .2s; }
-    nav a:hover { color:var(--accent); }
-    .h-right { display:flex; align-items:center; gap:.6rem; }
-    .btn { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .85rem; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.06em; border-radius:4px; cursor:pointer; transition:all .2s; text-decoration:none; border:none; white-space:nowrap; }
-    .ghost { background:transparent; border:1px solid var(--border); color:var(--lo); }
-    .ghost:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,229,160,.05); }
-    .solid { background:var(--accent); color:#0a0c0f; font-weight:700; }
-    .solid:hover { background:var(--acc2); }
-    .theme-btn { background:transparent; border:1px solid var(--border); color:var(--lo); width:32px; height:32px; border-radius:4px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; transition:all .2s; }
-    .theme-btn:hover { border-color:var(--accent); color:var(--accent); }
-
-    /* ── LAYOUT ─────────── */
-    main { max-width:1060px; margin:0 auto; padding:calc(var(--hdr) + 2.8rem) var(--gut) 5rem; }
-
-    /* ── HERO ───────────── */
-    .hero { padding:3.5rem 0 2.8rem; border-bottom:1px solid var(--border); margin-bottom:3rem; }
-    .eyebrow { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; }
-    .eyebrow::before { content:'> '; opacity:.45; }
-    .hero h1 { font-family:'Space Mono',monospace; font-size:clamp(2rem,5vw,3.5rem); font-weight:700; color:var(--hi); line-height:1.1; letter-spacing:-.02em; margin-bottom:.4rem; }
-    .hero-role { font-family:'Space Mono',monospace; font-size:clamp(.75rem,1.5vw,.92rem); color:var(--accent); margin-bottom:.3rem; letter-spacing:.03em; line-height:1.5; }
-    .hero-loc { font-family:'Space Mono',monospace; font-size:11px; color:var(--lo); margin-bottom:1.5rem; letter-spacing:.04em; }
-    .hero-bio { max-width:100%; color:var(--text); font-size:clamp(13.5px,1.6vw,15.5px); line-height:1.84; margin-bottom:2rem; text-align:justify; }
-    .cta { display:flex; gap:.7rem; flex-wrap:wrap; align-items:center; }
-    .cta-link { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.06em; color:var(--lo); text-decoration:none; transition:color .2s; }
-    .cta-link:hover { color:var(--accent); }
-
-    /* ── SECTION ────────── */
-    section { margin-bottom:3rem; opacity:1; transform:translateY(0); transition:opacity .5s,transform .5s; }
-    section.animate { opacity:0; transform:translateY(16px); }
-    section.animate.in { opacity:1; transform:translateY(0); }
-    .slabel { font-family:'Space Mono',monospace; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:1.35rem; display:flex; align-items:center; gap:.7rem; }
-    .slabel::after { content:''; flex:1; height:1px; background:var(--border); }
-
-    /* ── EXPERIENCE ─────── */
-    .exp { background:var(--bg2); border:1px solid var(--border); border-radius:6px; margin-bottom:.85rem; overflow:hidden; position:relative; transition:border-color .2s; }
-    .exp::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--border); transition:background .2s; }
-    .exp:hover { border-color:var(--accent); }
-    .exp:hover::before, .exp.open::before { background:var(--accent); }
-    .exp.open { border-color: rgba(0,229,160,.35); }
-    .exp-head { display:grid; grid-template-columns:1fr auto; gap:.2rem 1rem; padding:1.15rem 1.4rem .95rem; cursor:pointer; user-select:none; }
-    .exp-role { font-weight:600; color:var(--hi); font-size:14px; grid-column:1; }
-    .exp-org { font-family:'Space Mono',monospace; font-size:10.5px; color:var(--accent); grid-column:1; margin-top:.05rem; }
-    .exp-right { grid-column:2; grid-row:1/3; display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:.35rem; }
-    .exp-date { font-family:'Space Mono',monospace; font-size:10px; color:var(--lo); white-space:nowrap; }
-    .chev { font-size:11px; color:var(--lo); transition:transform .25s; }
-    .exp.open .chev { transform:rotate(180deg); }
-    .exp-body { max-height:0; overflow:hidden; transition:max-height .38s ease; }
-    .exp.open .exp-body { max-height:1000px; }
-    .duties { list-style:none; border-top:1px solid var(--border); margin:0 1.4rem; padding:.9rem 0 1.2rem; }
-    .duties li { font-size:13px; color:var(--text); padding:.26rem 0; display:flex; gap:.55rem; align-items:baseline; }
-    .duties li::before { content:'▸'; color:var(--accent); font-size:9px; flex-shrink:0; }
-
-    /* ── CERTS ──────────── */
-    .cert-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:.5rem; }
-    .cert { display:flex; align-items:center; gap:.5rem; padding:.52rem .8rem; background:var(--bg2); border:1px solid var(--border); border-radius:4px; font-family:'Space Mono',monospace; font-size:10px; color:var(--text); text-decoration:none; transition:all .2s; letter-spacing:.02em; line-height:1.45; }
-    .cert:hover { border-color:var(--accent); color:var(--accent); }
-    .cert::before { content:'✦'; color:var(--accent); font-size:7px; flex-shrink:0; }
-
-    /* ── SKILLS ─────────── */
-    .skill-row { display:grid; grid-template-columns:160px 1fr; gap:.65rem; padding:.78rem 0; border-bottom:1px solid var(--border); align-items:start; }
-    .skill-row:last-child { border-bottom:none; }
-    .scat { font-family:'Space Mono',monospace; font-size:9.5px; letter-spacing:.08em; color:var(--lo); text-transform:uppercase; padding-top:.15rem; }
-    .tags { display:flex; flex-wrap:wrap; gap:.3rem; }
-    .tag { padding:.17rem .52rem; background:var(--bg3); border:1px solid var(--border); border-radius:3px; font-family:'Space Mono',monospace; font-size:9.5px; color:var(--text); letter-spacing:.02em; }
-
-    /* ── CARDS ──────────── */
-    .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:.85rem; }
-    .card { padding:1.05rem 1.15rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; transition:border-color .2s, transform .2s; }
-    .card:hover { border-color:var(--accent); transform:translateY(-2px); }
-    .ctitle { font-family:'Space Mono',monospace; font-size:10.5px; font-weight:700; color:var(--accent); margin-bottom:.32rem; letter-spacing:.03em; }
-    .cbody { font-size:12.5px; color:var(--text); line-height:1.6; }
-
-    /* ── ACHIEVEMENTS ───── */
-    .ach { list-style:none; }
-    .ach li { padding:.52rem 0; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--text); display:flex; gap:.55rem; align-items:baseline; }
-    .ach li:last-child { border-bottom:none; }
-    .ach li::before { content:'★'; color:var(--accent); font-size:10px; flex-shrink:0; }
-
-    /* ── REFEREES ───────── */
-    .ref-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.85rem; }
-    .ref { padding:1.05rem 1.15rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; transition:border-color .2s; }
-    .ref:hover { border-color:var(--accent); }
-    .ref-name { font-weight:600; color:var(--hi); font-size:14px; margin-bottom:.1rem; }
-    .ref-title { font-size:12px; color:var(--lo); margin-bottom:.5rem; line-height:1.55; }
-    .ref-info { font-family:'Space Mono',monospace; font-size:10px; color:var(--lo); display:flex; flex-direction:column; gap:.18rem; }
-    .ref-info a { color:var(--accent); text-decoration:none; }
-    .ref-info a:hover { text-decoration:underline; }
-
-    /* ── CONTACT ────────── */
-    .contact-box { padding:1.8rem; background:var(--bg2); border:1px solid var(--border); border-radius:6px; }
-    .contact-box p { font-size:13.5px; color:var(--text); margin-bottom:1.1rem; }
-    .c-details { display:flex; flex-wrap:wrap; gap:1.1rem; margin-bottom:1.2rem; }
-    .c-item { font-family:'Space Mono',monospace; font-size:11px; color:var(--lo); display:flex; align-items:center; gap:.4rem; }
-    .c-item a { color:var(--accent); text-decoration:none; }
-    .c-item a:hover { text-decoration:underline; }
-    .socials { display:flex; gap:1rem; flex-wrap:wrap; }
-    .soc { font-family:'Space Mono',monospace; font-size:10.5px; color:var(--lo); text-decoration:none; display:inline-flex; align-items:center; gap:.35rem; transition:color .2s; }
-    .soc::before { content:'→'; }
-    .soc:hover { color:var(--accent); }
-
-    /* ── HOBBIES ────────── */
-    .hobbies { display:flex; flex-wrap:wrap; gap:.5rem; }
-    .hobby { padding:.28rem .75rem; background:var(--bg2); border:1px solid var(--border); border-radius:20px; font-size:12.5px; color:var(--text); }
-
-    /* ── FORM ───────────── */
-    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:.75rem; }
-    @media(max-width:540px){ .form-row { grid-template-columns:1fr; } }
-    .form-group { display:flex; flex-direction:column; gap:.35rem; margin-bottom:.75rem; }
-    .form-group:last-of-type { margin-bottom:1rem; }
-    .form-label { font-family:'Space Mono',monospace; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--lo); }
-    .form-input { background:var(--bg3); border:1px solid var(--border); border-radius:4px; padding:.6rem .85rem; font-family:'DM Sans',sans-serif; font-size:13.5px; color:var(--hi); outline:none; transition:border-color .2s; width:100%; }
-    .form-input::placeholder { color:var(--lo); }
-    .form-input:focus { border-color:var(--accent); }
-    .form-textarea { min-height:110px; resize:vertical; }
-    /* ── MODAL ──────────── */
-    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.7); z-index:200; align-items:center; justify-content:center; padding:1rem; }
-    .modal-overlay.open { display:flex; }
-    .modal { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:2rem; width:100%; max-width:480px; position:relative; }
-    .modal-title { font-family:'Space Mono',monospace; font-size:13px; color:var(--hi); font-weight:700; margin-bottom:.35rem; }
-    .modal-sub { font-size:12.5px; color:var(--lo); margin-bottom:1.4rem; }
-    .modal-close { position:absolute; top:1rem; right:1rem; background:transparent; border:1px solid var(--border); color:var(--lo); width:28px; height:28px; border-radius:4px; cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
-    .modal-close:hover { border-color:var(--accent); color:var(--accent); }
-    /* ── FOOTER ─────────── */
-    footer { border-top:1px solid var(--border); margin-top:3.5rem; padding-top:1.6rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
-    footer p { font-family:'Space Mono',monospace; font-size:9.5px; color:var(--lo); letter-spacing:.06em; }
-
-    /* ── RESPONSIVE ─────── */
-    @media (max-width:640px) {
-      nav { display:none; }
-      .skill-row { grid-template-columns:1fr; }
-      .scat { padding-bottom:.2rem; }
-    }
-
-    /* ── PRINT ──────────── */
-    @media print {
-      header, .cta, footer .btn, body::before { display:none !important; }
-      body { background:white; color:#111; font-size:12px; }
-      main { padding-top:1rem; }
-      section { opacity:1 !important; transform:none !important; }
-      .exp { border-color:#ddd; background:white; break-inside:avoid; }
-      .exp-body { max-height:none !important; }
-      .exp::before { display:none; }
-      .cert, .card, .ref, .contact-box { border-color:#ddd; background:white; }
-      a { color:inherit; }
-      .accent, .exp-org, .cert::before, .ach li::before { color:#007a58; }
+    /* print = clean PDF */
+    @media print{
+      :root,[data-theme="dark"]{--bg:#fff;--bg2:#fff;--bg3:#fff;--border:#d0d5dd;--accent:#00664a;--text:#222;--hi:#000;--lo:#555}
+      header,.cta,#contact,footer .btn,.modal-overlay,.chev{display:none!important}
+      main{padding:0;max-width:none}
+      body{font-size:11.5px;line-height:1.5}
+      .hero{padding:0 0 1rem}
+      .impact{margin:.5rem 0 1.2rem}
+      section{margin-bottom:1.2rem;break-inside:auto}
+      section.animate{opacity:1;transform:none}
+      .exp-body{grid-template-rows:1fr!important}
+      .exp,.pillar,.cert,.sk,.card{break-inside:avoid}
+      .pillar:hover{transform:none}
+      a{text-decoration:none}
     }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">dh<span class="dim">@resume</span>:~$<span class="cursor"></span></div>
+  <a class="logo" href="#top">dh<span class="dim">@cloud</span>:~$<span class="cursor"></span></a>
   <nav>
+    <a href="#impact">Impact</a>
     <a href="#experience">Experience</a>
     <a href="#certifications">Certs</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
-    <a href="#referees">Referees</a>
     <a href="#contact">Contact</a>
   </nav>
   <div class="h-right">
     <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀</button>
     <button class="btn ghost" onclick="openModal()">Email</button>
-    <a class="btn solid" href="#" onclick="window.print();return false;">↓ PDF</a>
+    <a class="btn solid" href="#" onclick="printCV();return false;">↓ PDF</a>
   </div>
 </header>
 
-<main>
+<main id="top">
 
   <!-- HERO -->
   <div class="hero">
-    <div class="eyebrow">Cloud · Security · Enterprise Advisory</div>
+    <div class="eyebrow">Cloud Security · Partner Advisory · ICT Leadership</div>
     <h1>Deluxe Hove</h1>
-    <div class="hero-role">Technical Account Manager · Amazon Web Services · CISSP · CEH · AWS SA Professional</div>
-    <div class="hero-loc">📍 Cape Town, South Africa</div>
-    <p class="hero-bio">
-      Solutions-oriented ICT professional with 15+ years contributing to organisational effectiveness across mining, energy regulation, and enterprise sectors. Key competencies include cloud strategy advisory, information security, systems integration, project management, ICT risk &amp; governance, and delivering value in highly pressurised environments. Currently serving enterprise customers at AWS as a Technical Account Manager.
+    <p class="headline">Security-first cloud leader who has worked <em>both sides of the cloud</em>: running enterprise IT, and advising AWS partners and their customers at scale.</p>
+    <p class="creds">
+      <span>Partner Technical Account Manager · Amazon Web Services (EMEA)</span><br>
+      CISSP · AWS Solutions Architect Professional · AWS DevOps Engineer Professional · AWS Security Specialty · MSc Information Systems<br>
+      📍 Cape Town, South Africa · Open to relocation
+    </p>
+    <p class="bio">
+      16 years in ICT across hyperscale cloud, a national energy regulator, mining and a listed multi-subsidiary group. I help organisations turn cloud and security strategy into outcomes, strengthening security posture and resilience, freeing budget for innovation, and moving generative AI from ideas to working solutions with the right guardrails. I bring deep expertise in identity, governance and compliance, hands-on experience across AWS, Azure and GCP, and a track record of improving operations across EMEA and Africa.
     </p>
     <div class="cta">
-      <a class="btn solid" href="#" onclick="window.print();return false;">↓ Download PDF</a>
+      <a class="btn solid" href="#" onclick="printCV();return false;">↓ Download CV (PDF)</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/deluxehove/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <button class="cta-link" onclick="openModal()">Get in touch →</button>
+      <button class="btn ghost" onclick="openModal()">Get in touch →</button>
     </div>
   </div>
 
+  <!-- IMPACT STRIP -->
+  <div class="impact" id="impact" aria-label="Career impact at a glance">
+    <div class="stat"><b>16 yrs</b><span>in ICT: cloud, security, infrastructure and IT leadership</span></div>
+    <div class="stat"><b>Multi-cloud</b><span>hands-on across AWS, Azure and GCP</span></div>
+    <div class="stat"><b>EMEA + Africa</b><span>partner, enterprise and public-sector experience</span></div>
+  </div>
+
+  <!-- WHAT I BRING -->
+  <section id="value">
+    <div class="slabel">What I bring</div>
+    <div class="pillars">
+      <div class="pillar"><h3><i>01</i>Cloud security &amp; governance</h3><p>CISSP and AWS Security Specialty depth in identity, multi-account governance, threat detection and compliance, applied to mission-critical workloads.</p></div>
+      <div class="pillar"><h3><i>02</i>Strategic partner &amp; executive advisory</h3><p>Trusted adviser to C-level and technical leaders, aligning cloud strategy with business goals and shaping partner roadmaps and growth.</p></div>
+      <div class="pillar"><h3><i>03</i>Operational excellence at scale</h3><p>I turn recurring friction into scalable processes, runbooks and lasting capability across support, engineering and partner teams.</p></div>
+      <div class="pillar"><h3><i>04</i>IT leadership &amp; AI adoption</h3><p>Led group ICT strategy, teams, vendors and business continuity. I now take generative-AI use cases to working proofs of concept with responsible-AI guardrails.</p></div>
+    </div>
+  </section>
+
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="slabel">Work Experience</div>
+    <div class="slabel">Experience</div>
 
-    <!-- TAM -->
-    <div class="exp open">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Technical Account Manager</div>
-        <div class="exp-right">
-          <span class="exp-date">Jan 2026 — Present</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Amazon Web Services · Enterprise Support</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Serve as trusted advisor to C-level executives on cloud strategy, conducting quarterly business reviews and strategic planning sessions.</li>
-          <li>Lead Well-Architected Reviews and design complex multi-service, multi-region architectures ensuring uptime for mission-critical systems.</li>
-          <li>Drive cost optimisation and performance improvements while accelerating adoption of AI/ML, analytics, and emerging technologies.</li>
-          <li>Proactively resolve technical challenges and mentor customer teams to ensure strong satisfaction scores across enterprise accounts.</li>
-          <li>Assist with AWS consumption growth through strategic account planning and measurable business value delivery.</li>
-          <li>Guide complex cloud migrations and modernisation projects with expertise in industry-specific compliance and security requirements.</li>
-          <li>Maintain AWS Solutions Architect Professional certification with deep technical leadership in enterprise customer engagement and solution design.</li>
-        </ul>
-      </div>
+    <article class="exp open">
+      <button class="exp-head" aria-expanded="true">
+        <span class="exp-title">Partner Technical Account Manager</span>
+        <span class="exp-date">Jan 2026 — Present <span class="chev">▾</span></span>
+        <span class="exp-org">Amazon Web Services · EMEA</span><span></span>
+        <span class="exp-tags"><span class="tag hl">Partner advisory</span><span class="tag hl">Security reviews</span><span class="tag">Escalations</span><span class="tag">GenAI</span><span class="tag">Cost optimisation</span></span>
+      </button>
+      <div class="exp-body"><div><ul>
+        <li><b>Advise C-level and technical leaders</b> at strategic EMEA partners and their enterprise customers, aligning cloud strategy with business goals through business reviews and joint planning that shape partner technical roadmaps and growth.</li>
+        <li><b>Lead architecture and security reviews</b> of mission-critical workloads, prioritising high-risk findings by business impact and driving time-bound remediation that strengthens security posture, resilience and availability.</li>
+        <li><b>Own partner escalations end to end</b> across AWS engineering teams, speeding up resolution of business-critical issues and turning recurring gaps into lasting partner capability, so partners can deliver repeatable security and operational practices to their own customers.</li>
+        <li><b>Drive cost optimisation</b> that frees budget for innovation, and move <b>generative-AI use cases</b> from ideation workshops to working proofs of concept, with security and responsible-AI guardrails built in.</li>
+        <li><b>Embedded in a cross-functional customer-support initiative</b> on top of my partner portfolio, working within front-line support operations to reduce backlog and speed up case resolution; build reusable runbooks and processes with internal teams. Focus area: security technical community.</li>
+      </ul></div></div>
+    </article>
+
+    <article class="exp open">
+      <button class="exp-head" aria-expanded="true">
+        <span class="exp-title">Cloud Support Engineer II, Security, Governance &amp; Compliance</span>
+        <span class="exp-date">Aug 2021 — Dec 2025 <span class="chev">▾</span></span>
+        <span class="exp-org">Amazon Web Services</span><span></span>
+        <span class="exp-tags"><span class="tag hl">985+ cases/yr avg</span><span class="tag hl">~98% CSAT</span><span class="tag">IAM</span><span class="tag">Organizations</span><span class="tag">Control Tower</span><span class="tag">GuardDuty</span></span>
+      </button>
+      <div class="exp-body"><div><ul>
+        <li><b>Resolved complex, multi-service security and governance cases globally</b>, averaging 985+ a year over four years while consistently sustaining ~98% positive customer satisfaction.</li>
+        <li><b>Subject-matter expert in identity and governance:</b> IAM, IAM Identity Center, Organizations, Control Tower, Security Hub, GuardDuty, Config, CloudTrail, KMS/CloudHSM and Secrets Manager.</li>
+        <li><b>Led security improvement projects and automation</b> with AWS engineering teams, fixing root causes behind recurring customer issues and delivering tooling adopted across support teams.</li>
+        <li><b>Raised team capability</b> by mentoring engineers, training support teams on security services and serving on hiring panels. Published technical articles and videos that help the wider developer community solve problems themselves.</li>
+      </ul></div></div>
+    </article>
+
+    <article class="exp open">
+      <button class="exp-head" aria-expanded="true">
+        <span class="exp-title">Group IT Manager</span>
+        <span class="exp-date">Sep 2020 — Jul 2021 <span class="chev">▾</span></span>
+        <span class="exp-org">Zimplow Holdings · listed agricultural and mining equipment group, Zimbabwe</span><span></span>
+        <span class="exp-tags"><span class="tag hl">Team of 14</span><span class="tag hl">5 subsidiaries · 15 sites</span><span class="tag">Hybrid Azure</span><span class="tag">BCP / DRP</span><span class="tag">Vendor management</span></span>
+      </button>
+      <div class="exp-body"><div><ul>
+        <li><b>Led group ICT strategy and standards</b> across 5 subsidiaries and 15 sites, aligning technology investment with business objectives.</li>
+        <li><b>Headed a 14-person ICT team</b>, accountable for the ICT budget, vendor management and procurement.</li>
+        <li><b>Designed and ran hybrid Azure and on-premise infrastructure</b>. Owned information security and business continuity, keeping critical business systems available across all sites.</li>
+      </ul></div></div>
+    </article>
+
+    <article class="exp">
+      <button class="exp-head" aria-expanded="false">
+        <span class="exp-title">Systems Engineer</span>
+        <span class="exp-date">Dec 2015 — Aug 2020 <span class="chev">▾</span></span>
+        <span class="exp-org">Zimbabwe Energy Regulatory Authority · national energy regulator</span><span></span>
+        <span class="exp-tags"><span class="tag hl">Public sector</span><span class="tag">IT strategy</span><span class="tag">Governance &amp; compliance</span><span class="tag">Data centre</span></span>
+      </button>
+      <div class="exp-body"><div><ul>
+        <li><b>Contributed to the regulator's IT strategy and standards</b> and ensured compliance with data policies and SOPs, strengthening governance and audit readiness.</li>
+        <li><b>Designed and operated data-centre, security and database infrastructure</b>, and coordinated systems development and ICT acquisitions.</li>
+      </ul></div></div>
+    </article>
+
+    <div class="earlier">
+      <p><b>Senior ICT Officer / ICT Officer</b>, Mbada Diamonds<span class="d">2010 — 2015</span>: enterprise networks, servers, VoIP, security, backup/DR and SAP/Sage ERP for a large mining operation.</p>
+      <p><b>Broadband Customer Support; Technical Intern (Networks &amp; Systems)</b>, Econet Wireless Zimbabwe<span class="d">2008 — 2010</span></p>
     </div>
-
-    <!-- Cloud Support Engineer II -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Cloud Support Engineer II</div>
-        <div class="exp-right">
-          <span class="exp-date">Aug 2021 — Dec 2025</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Amazon Web Services</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Provided technical support to customers globally across AWS services.</li>
-          <li>Worked with Security, Identity and Protection services in AWS.</li>
-          <li>Assisted Solutions Architects &amp; Technical Account Managers (TAMs) with customer engagements.</li>
-          <li>Troubleshot complex customer issues involving replication and distributed systems.</li>
-          <li>Drove service improvement initiatives &amp; deep-dived service technical issues within Global Support Operations.</li>
-          <li>Conducted hiring and talent development — phone &amp; on-site interviews.</li>
-          <li>Up-skilled and mentored junior engineers within the team.</li>
-          <li>Created technical content — public &amp; internal articles including video walkthroughs.</li>
-          <li>Delivered service-specific training within Premium Support teams.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Zimplow -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Group IT Manager</div>
-        <div class="exp-right">
-          <span class="exp-date">Sep 2020 — Jul 2021</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Zimplow Holdings</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Ensured alignment of Group ICT to overall business objectives through effective ICT strategy and standards.</li>
-          <li>Provided leadership on research, design, and implementation of information systems across the Group.</li>
-          <li>Azure and on-premise data center infrastructure design, setup, provisioning, and maintenance.</li>
-          <li>Managed information security and ICT business continuity through effective BCP/DRP systems.</li>
-          <li>Evaluated current systems for effectiveness and scalability, making strategic recommendations.</li>
-          <li>Led end-user capability building on system capabilities, security measures, and daily operations.</li>
-          <li>Oversaw handling of technical support — diagnosis, resolution, and communication of resolutions.</li>
-          <li>Hands-on involvement during acquisition, implementation, and testing phases of ICT projects.</li>
-          <li>Managed effective engagements with all ICT service providers in the best interest of the Group.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- ZERA -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Systems Engineer</div>
-        <div class="exp-right">
-          <span class="exp-date">Dec 2015 — Aug 2020</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Zimbabwe Energy Regulatory Authority (ZERA)</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Data center and infrastructure design, setup, provisioning, and maintenance.</li>
-          <li>Assisted in developing the organisation's IT strategy and standards for computer and network systems.</li>
-          <li>Responsible for adherence to data policies, procedures, SOPs, and quality control.</li>
-          <li>Installed and maintained security infrastructure systems in line with organisational policies.</li>
-          <li>Researched, designed, and implemented information systems and technology solutions for business needs.</li>
-          <li>Performed systems and database administrative duties and conducted system-wide infrastructure monitoring.</li>
-          <li>Led development strategy and code quality coordination, managing work items and fixes.</li>
-          <li>Handled technical support queries — diagnosis, resolution, and communication.</li>
-          <li>Evaluated and advised on system scalability and troubleshooting across all ICT project phases.</li>
-          <li>Provided end users with guidelines on system capabilities, security measures, and daily operations.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Mbada Senior -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Senior ICT Officer</div>
-        <div class="exp-right">
-          <span class="exp-date">Jul 2011 — Nov 2015</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Mbada Diamonds (Pvt) Ltd</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Business needs analysis and technology solution design to address business problems.</li>
-          <li>Network planning, implementation, and support — LAN, WLAN, VLAN, VPN, and WAN.</li>
-          <li>Server infrastructure deployment and maintenance.</li>
-          <li>Microsoft Exchange Server mail administration and server virtualisation management.</li>
-          <li>Developed and implemented security measures protecting integrity and confidentiality of company information.</li>
-          <li>Implementation and maintenance of a fibre-optic IP surveillance (CCTV) core network.</li>
-          <li>Planning and configuration of IEEE 802.16 systems for IP network communication.</li>
-          <li>Video management software installation, camera setup &amp; provisioning, and comms link management.</li>
-          <li>Systems administration and maintenance of ERP systems — Sage Evolution and SAP.</li>
-          <li>Systems integration, development, maintenance, and database management.</li>
-          <li>Configured and maintained backup &amp; Disaster Recovery solutions.</li>
-          <li>Installation, calibration &amp; support of CONPASS personnel X-ray screening machine.</li>
-          <li>Stakeholder relationship management across business units.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Mbada ICT Officer -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">ICT Officer</div>
-        <div class="exp-right">
-          <span class="exp-date">Dec 2010 — Jun 2011</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Mbada Diamonds (Pvt) Ltd</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Managed LAN, WAN voice and data networks — access provisioning, equipment maintenance, and performance monitoring.</li>
-          <li>Oversaw planning, installation, support, and documentation of network systems.</li>
-          <li>Evaluated and recommended server hardware/software components and upgrades.</li>
-          <li>Installed, upgraded, and configured client accounts, network printing, directory structures, and rights.</li>
-          <li>Managed systems security and implemented preventative measures against security breaches.</li>
-          <li>Administration of the SAP ERP system.</li>
-          <li>Maintained the core VoIP network — server admin, billing, call flow config, SIP, CPE provisioning, and call routing.</li>
-          <li>User training on basic computer use and specified systems.</li>
-          <li>Administration and maintenance of CCTV and Biometric security systems.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Econet CCO -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">Broadband Customer Care Operator</div>
-        <div class="exp-right">
-          <span class="exp-date">Aug 2010 — Nov 2010</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Econet Wireless Zimbabwe</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Handled inbound customer queries and technical support calls.</li>
-          <li>Assisted customers in configuring mobile phones and PCs for Econet Broadband internet.</li>
-          <li>Liaised with departments to resolve queries within promised turnaround times.</li>
-          <li>Sales promotion, product education, and customer relationship building.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Econet Intern -->
-    <div class="exp">
-      <div class="exp-head" onclick="this.parentElement.classList.toggle('open')">
-        <div class="exp-role">ICT Intern</div>
-        <div class="exp-right">
-          <span class="exp-date">Aug 2008 — Nov 2009</span>
-          <span class="chev">▾</span>
-        </div>
-        <div class="exp-org">Econet Wireless Zimbabwe</div>
-      </div>
-      <div class="exp-body">
-        <ul class="duties">
-          <li>Installed, configured, and supported network infrastructure — switches, routers, mail and web servers for LAN/VLAN/VPN/WAN.</li>
-          <li>Configured routers for LAN, WAN wireless/cable connections, and VPN.</li>
-          <li>Linux server installation, configuration, network monitoring, and troubleshooting.</li>
-          <li>System administration on Unix, Solaris, and Linux for Internet, email, web hosting, DNS, and billing.</li>
-          <li>Customer fixed WiMAX provisioning — BreezeMax and Breeze Access SUs and profiling.</li>
-          <li>Configuration and implementation of Wi-Fi solutions for clients.</li>
-        </ul>
-      </div>
-    </div>
-
   </section>
 
   <!-- CERTIFICATIONS -->
   <section id="certifications">
-    <div class="slabel">Professional Certifications</div>
+    <div class="slabel">Certifications</div>
     <div class="cert-grid">
-      <a class="cert" href="https://www.isc2.org/Certifications/CISSP" target="_blank" rel="noopener">CISSP — Certified Information Systems Security Professional</a>
-      <a class="cert" href="https://aws.amazon.com/certification/certified-solutions-architect-professional/" target="_blank" rel="noopener">AWS Solutions Architect – Professional</a>
-      <a class="cert" href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener">AWS Certified Security Specialty</a>
-      <a class="cert" href="https://aws.amazon.com/certification/certified-solutions-architect-associate/" target="_blank" rel="noopener">AWS Solutions Architect – Associate</a>
-      <a class="cert" href="https://aws.amazon.com/certification/certified-sysops-admin-associate/" target="_blank" rel="noopener">AWS SysOps Administrator – Associate</a>
-      <a class="cert" href="https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/" target="_blank" rel="noopener">CEH — Certified Ethical Hacker</a>
-      <a class="cert" href="https://www.vmware.com/learning/certification/vcp-dcv.html" target="_blank" rel="noopener">VCP6 DCV — VMware Certified Professional</a>
-      <a class="cert" href="https://www.shawacademy.com/" target="_blank" rel="noopener">ITIL — IT Service Management</a>
-      <a class="cert" href="https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/cyberops-associate.html" target="_blank" rel="noopener">CCNA CyberOps — Cisco Cyber Operations</a>
-      <a class="cert" href="https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html" target="_blank" rel="noopener">CCNA — Cisco Certified Network Associate</a>
-      <a class="cert" href="https://e.huawei.com/en/talent/" target="_blank" rel="noopener">HCNA — Huawei Certified Network Associate (R&amp;S)</a>
-      <a class="cert" href="https://e.huawei.com/en/talent/" target="_blank" rel="noopener">HCNA — Huawei Certified Network Associate (Security)</a>
-      <a class="cert" href="https://www.cyberoam.com/" target="_blank" rel="noopener">CCNSP — Cyberoam Certified Network Security Professional</a>
+      <a class="cert" href="https://www.isc2.org/Certifications/CISSP" target="_blank" rel="noopener"><span class="badge">CISSP</span><span><strong>Certified Information Systems Security Professional</strong><small>ISC2</small></span></a>
+      <a class="cert" href="https://aws.amazon.com/certification/certified-solutions-architect-professional/" target="_blank" rel="noopener"><span class="badge">SAP</span><span><strong>AWS Certified Solutions Architect – Professional</strong><small>Amazon Web Services</small></span></a>
+      <a class="cert" href="https://aws.amazon.com/certification/certified-devops-engineer-professional/" target="_blank" rel="noopener"><span class="badge">DOP</span><span><strong>AWS Certified DevOps Engineer – Professional</strong><small>Amazon Web Services</small></span></a>
+      <a class="cert" href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener"><span class="badge">SCS</span><span><strong>AWS Certified Security – Specialty</strong><small>Amazon Web Services</small></span></a>
     </div>
+    <p class="cert-more">Also: <span>ITIL · Certified Ethical Hacker (CEH) · VMware VCP6-DCV · Cisco CCNA · CCNA Cyber Ops</span></p>
   </section>
 
   <!-- SKILLS -->
   <section id="skills">
-    <div class="slabel">Technical Skills</div>
-    <div class="skill-row">
-      <div class="scat">Cloud &amp; Platforms</div>
-      <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">VMware</span><span class="tag">Citrix</span><span class="tag">Hyper-V</span><span class="tag">IBM</span><span class="tag">Cisco</span><span class="tag">Oracle</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Security</div>
-      <div class="tags"><span class="tag">Cisco</span><span class="tag">Sophos</span><span class="tag">Cyberoam</span><span class="tag">Snort</span><span class="tag">ClearOS</span><span class="tag">Untangle</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Operating Systems</div>
-      <div class="tags"><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">UNIX</span><span class="tag">macOS</span><span class="tag">Cisco IOS</span><span class="tag">Android</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Networking</div>
-      <div class="tags"><span class="tag">TCP/IP</span><span class="tag">IP Routing</span><span class="tag">Switching</span><span class="tag">MPLS</span><span class="tag">WLAN</span><span class="tag">VPN</span><span class="tag">VoIP</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Languages</div>
-      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">VB.NET</span><span class="tag">SAP ABAP</span><span class="tag">PHP</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Databases</div>
-      <div class="tags"><span class="tag">Oracle</span><span class="tag">MSSQL</span><span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">Sybase</span><span class="tag">MaxDB</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Applications</div>
-      <div class="tags"><span class="tag">SAP ERP</span><span class="tag">Sage/Pastel</span><span class="tag">Milestone VMS</span><span class="tag">Veeam Backup</span><span class="tag">FreeNAS</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Monitoring &amp; ITSM</div>
-      <div class="tags"><span class="tag">SolarWinds</span><span class="tag">SolMan</span><span class="tag">SpiceWorks</span><span class="tag">ManageEngine</span><span class="tag">MRTG</span></div>
-    </div>
-    <div class="skill-row">
-      <div class="scat">Collaboration</div>
-      <div class="tags"><span class="tag">SharePoint</span><span class="tag">MS Exchange</span><span class="tag">MS Office</span></div>
+    <div class="slabel">Skills</div>
+    <div class="skills">
+      <div class="sk"><h4>Cloud &amp; Security</h4><div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">IAM &amp; Identity Center</span><span class="chip">Organizations / Control Tower</span><span class="chip">Security Hub · GuardDuty</span><span class="chip">KMS</span><span class="chip">Governance, risk &amp; compliance</span><span class="chip">Incident response</span></div></div>
+      <div class="sk"><h4>Platforms &amp; DevOps</h4><div class="chips"><span class="chip">CloudFormation</span><span class="chip">Terraform</span><span class="chip">CI/CD</span><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">VMware</span><span class="chip">Hyper-V</span></div></div>
+      <div class="sk"><h4>AI &amp; Data</h4><div class="chips"><span class="chip">Generative AI</span><span class="chip">Responsible AI</span><span class="chip">Analytics</span><span class="chip">SQL (Oracle, MSSQL, MySQL)</span><span class="chip">Python</span></div></div>
+      <div class="sk"><h4>Networking</h4><div class="chips"><span class="chip">TCP/IP</span><span class="chip">Routing &amp; switching</span><span class="chip">MPLS</span><span class="chip">VPN</span><span class="chip">WLAN</span><span class="chip">VoIP</span></div></div>
+      <div class="sk"><h4>Leadership &amp; Service Management</h4><div class="chips"><span class="chip">Executive advisory</span><span class="chip">ICT strategy</span><span class="chip">ITIL</span><span class="chip">Vendor management</span><span class="chip">BCP / DRP</span><span class="chip">SAP ERP</span><span class="chip">Mentoring &amp; hiring</span></div></div>
+      <div class="sk"><h4>Languages</h4><div class="chips"><span class="chip">English (fluent)</span><span class="chip">Shona (native)</span></div></div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
+  <!-- EDUCATION + RECOGNITION -->
   <section id="education">
-    <div class="slabel">Academic Qualifications</div>
-    <div class="card-grid">
+    <div class="slabel">Education &amp; recognition</div>
+    <div class="two">
       <div class="card">
-        <div class="ctitle">M.Sc. Information Systems</div>
-        <div class="cbody">National University of Science &amp; Technology (NUST)<br>2019</div>
+        <div class="row"><div><strong>MSc Information Systems</strong><small>National University of Science &amp; Technology, Zimbabwe</small></div><span class="yr">2019</span></div>
+        <div class="row"><div><strong>Bachelor of Business Studies &amp; Computing Science</strong><small>University of Zimbabwe</small></div><span class="yr">2010</span></div>
+        <div class="row"><div><strong>Professional Diploma in Leadership &amp; Management</strong><small>Shaw Academy</small></div><span class="yr">2019</span></div>
       </div>
       <div class="card">
-        <div class="ctitle">B.B.Sc. Business Studies &amp; Computing Science</div>
-        <div class="cbody">University of Zimbabwe (UZ)<br>2010</div>
+        <ul>
+          <li><b>Cisco CCNA EMEA NetRiders 2014:</b> Top Talent award, 4th in the EMEA region</li>
+          <li><b>Cisco Global Scholarship Program:</b> awarded for CCNA Cyber Ops</li>
+          <li><b>References:</b> available on request (current and former managers at AWS, Zimplow Holdings and ZERA)</li>
+        </ul>
       </div>
-      <div class="card">
-        <div class="ctitle">Professional Diploma — Leadership &amp; Management</div>
-        <div class="cbody">Shaw Academy · 2019</div>
-      </div>
-      <div class="card">
-        <div class="ctitle">Professional Diploma — Digital Marketing</div>
-        <div class="cbody">Shaw Academy · 2019</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACHIEVEMENTS -->
-  <section id="achievements">
-    <div class="slabel">Achievements</div>
-    <ul class="ach">
-      <li>CCNA 2014 EMEA NetRiders Competition — Top Talent Award, finishing <strong style="color:var(--hi)">4th in the EMEA region</strong></li>
-      <li>Cisco Global Scholarship Program — awarded for Cisco Cyber Ops</li>
-    </ul>
-  </section>
-
-  <!-- HOBBIES -->
-  <section>
-    <div class="slabel">Hobbies &amp; Interests</div>
-    <div class="hobbies">
-      <span class="hobby">📖 Reading technology literature</span>
-      <span class="hobby">♟ Playing Chess</span>
-      <span class="hobby">⚽ Playing &amp; watching soccer</span>
-    </div>
-  </section>
-
-  <!-- REFEREES -->
-  <section id="referees">
-    <div class="slabel">Referees</div>
-    <div class="contact-box" style="display:flex;align-items:center;gap:1rem;">
-      <span style="font-size:1.3rem;">📋</span>
-      <p style="margin:0;font-size:14px;color:var(--text);">Available upon request.</p>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
     <div class="slabel">Contact</div>
-    <div class="contact-box">
-      <p>Open to advisory engagements, speaking opportunities, and interesting cloud and security challenges. Fill in the form below and it'll come straight to my inbox.</p>
-      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Name</label>
-            <input class="form-input" type="text" name="name" placeholder="Your name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input class="form-input" type="email" name="email" placeholder="your@email.com" required>
-          </div>
+    <div class="contact">
+      <div>
+        <h3>Let's talk cloud, security and strategy.</h3>
+        <p>Open to senior cloud security, architecture and technical leadership opportunities, advisory work and speaking. Send a message and it'll come straight to my inbox.</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/deluxehove/" target="_blank" rel="noopener">→ linkedin.com/in/deluxehove</a>
+          <a href="https://www.twitter.com/deluxehv/" target="_blank" rel="noopener">→ X / Twitter @deluxehv</a>
+          <a href="https://www.invenire.co.zw/contacts/" target="_blank" rel="noopener">→ Invenire</a>
+          <span style="color:var(--lo)">📍 Cape Town, South Africa</span>
         </div>
-        <div class="form-group">
-          <label class="form-label">Message</label>
-          <textarea class="form-input form-textarea" name="message" placeholder="What's on your mind?" required></textarea>
-        </div>
-        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-          <button class="btn solid" type="submit" id="submitBtn">Send Message</button>
-          <span id="formStatus" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);display:none;"></span>
-        </div>
-      </form>
-      <div class="socials" style="margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--border);">
-        <a class="soc" href="https://www.linkedin.com/in/deluxehove/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="soc" href="https://www.twitter.com/deluxehv/" target="_blank" rel="noopener">Twitter / X</a>
-        <a class="soc" href="https://www.invenire.co.zw/contacts/" target="_blank" rel="noopener">Invenire</a>
-        <div class="c-item" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--lo);display:flex;gap:.35rem;">📍 Cape Town, South Africa</div>
       </div>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="submitForm(event,this)">
+        <label>Name<input name="name" required="" autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required="" autocomplete="email"></label>
+        <label>Message<textarea name="message" required=""></textarea></label>
+        <div style="display:flex;gap:.8rem;align-items:center"><button class="btn solid" type="submit">Send message</button><span class="status"></span></div>
+      </form>
     </div>
   </section>
 
 </main>
 
-<footer style="max-width:1060px;margin:0 auto;padding:0 var(--gut) 3rem;">
-  <p>© Deluxe Hove · Cape Town, South Africa · deluxehove.co.zw</p>
-  <a class="btn ghost" href="#" onclick="window.print();return false;">↓ PDF</a>
+<footer>
+  <span>© <span id="yr"></span> Deluxe Hove · Cape Town, South Africa</span>
+  <a class="btn ghost" href="#" onclick="printCV();return false;">↓ PDF</a>
 </footer>
 
-<!-- CONTACT MODAL -->
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-title">Get in touch</div>
-    <div class="modal-sub">I'll get back to you as soon as I can.</div>
-    <form id="modalForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="handleModalSubmit(event)">
-      <div class="form-group">
-        <label class="form-label">Name</label>
-        <input class="form-input" type="text" name="name" placeholder="Your name" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input class="form-input" type="email" name="email" placeholder="your@email.com" required>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Message</label>
-        <textarea class="form-input form-textarea" name="message" placeholder="What's on your mind?" required></textarea>
-      </div>
-      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-        <button class="btn solid" type="submit" id="modalSubmitBtn">Send Message</button>
-        <span id="modalStatus" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);display:none;"></span>
-      </div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" onclick="closeModal()" aria-label="Close">✕</button>
+    <h3 id="mTitle">Get in touch</h3>
+    <p>I'll get back to you as soon as I can.</p>
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" onsubmit="submitForm(event,this)">
+      <label>Name<input name="name" required="" autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required="" autocomplete="email"></label>
+      <label>Message<textarea name="message" required=""></textarea></label>
+      <div style="display:flex;gap:.8rem;align-items:center"><button class="btn solid" type="submit">Send message</button><span class="status"></span></div>
     </form>
   </div>
 </div>
 
 <script>
   // theme
-  const btn = document.getElementById('themeBtn');
-  const root = document.documentElement;
-  const saved = localStorage.getItem('dh-theme') || 'dark';
-  root.setAttribute('data-theme', saved);
-  btn.textContent = saved === 'dark' ? '☀' : '☽';
-  btn.addEventListener('click', () => {
-    const n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', n);
-    btn.textContent = n === 'dark' ? '☀' : '☽';
-    localStorage.setItem('dh-theme', n);
-  });
+  const tbtn=document.getElementById('themeBtn'),root=document.documentElement;
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const saved=store.get('dh-theme')||'dark';
+  root.setAttribute('data-theme',saved);tbtn.textContent=saved==='dark'?'☀':'☽';
+  tbtn.addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);tbtn.textContent=n==='dark'?'☀':'☽';store.set('dh-theme',n);});
+
+  // expand / collapse roles
+  document.querySelectorAll('.exp-head').forEach(h=>h.addEventListener('click',()=>{const e=h.parentElement;const o=e.classList.toggle('open');h.setAttribute('aria-expanded',o);}));
+
+  // print: expand all roles first
+  function printCV(){document.querySelectorAll('.exp').forEach(e=>e.classList.add('open'));window.print();}
 
   // scroll reveal
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('section').forEach(s => {
-      s.classList.add('animate');
-      obs.observe(s);
-    });
-  }
+  if('IntersectionObserver' in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:.06});document.querySelectorAll('section').forEach(s=>{s.classList.add('animate');obs.observe(s);});}
 
   // modal
-  function openModal() {
-    document.getElementById('modalOverlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  function openModal(){document.getElementById('modalOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
-  // modal form submit via Formspree
-  async function handleModalSubmit(e) {
+  // form submit (Formspree)
+  async function submitForm(e,form){
     e.preventDefault();
-    const form = e.target;
-    const submitBtn = document.getElementById('modalSubmitBtn');
-    const status = document.getElementById('modalStatus');
-    submitBtn.textContent = 'Sending…';
-    submitBtn.disabled = true;
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        status.textContent = '✓ Message sent!';
-        status.style.display = 'inline';
-        form.reset();
-        setTimeout(closeModal, 2000);
-      } else {
-        status.textContent = '✕ Something went wrong — try LinkedIn.';
-        status.style.color = '#e05';
-        status.style.display = 'inline';
-      }
-    } catch {
-      status.textContent = '✕ Network error — try LinkedIn.';
-      status.style.color = '#e05';
-      status.style.display = 'inline';
-    }
-    submitBtn.textContent = 'Send Message';
-    submitBtn.disabled = false;
+    const b=form.querySelector('button[type=submit]'),st=form.querySelector('.status');
+    b.textContent='Sending…';b.disabled=true;st.style.display='inline';st.style.color='';
+    try{const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(r.ok){st.textContent='✓ Message sent!';form.reset();if(form.closest('.modal'))setTimeout(closeModal,1800);}
+      else{st.textContent='✕ Something went wrong. Please try LinkedIn.';st.style.color='#e5484d';}}
+    catch{st.textContent='✕ Network error. Please try LinkedIn.';st.style.color='#e5484d';}
+    b.textContent='Send message';b.disabled=false;
   }
-
-  // contact section form submit
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const form = e.target;
-    const submitBtn = document.getElementById('submitBtn');
-    const status = document.getElementById('formStatus');
-    submitBtn.textContent = 'Sending…';
-    submitBtn.disabled = true;
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        status.textContent = '✓ Message sent!';
-        status.style.display = 'inline';
-        form.reset();
-      } else {
-        status.textContent = '✕ Something went wrong — try LinkedIn.';
-        status.style.color = '#e05';
-        status.style.display = 'inline';
-      }
-    } catch {
-      status.textContent = '✕ Network error — try LinkedIn.';
-      status.style.color = '#e05';
-      status.style.display = 'inline';
-    }
-    submitBtn.textContent = 'Send Message';
-    submitBtn.disabled = false;
-  }
+  document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
-</body>
-</html>
+
+
+</body></html>
